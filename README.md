@@ -211,7 +211,7 @@ Project ini dikerjakan bersama. Seluruh kode dikembangkan secara kolaboratif dan
 | Kontributor | Peran |
 | --- | --- |
 | [@adityafahri1774](https://github.com/adityafahri1774) | Backend, Frontend, UI Design, Testing |
-| [@aurynlarissa58](https://github.com/aurynlarissa58) | Backend, Frontend, Testing |
+| [@aurynlarissa58](https://github.com/aurynlarissa85) | Backend, Frontend, Testing |
 
 ---
 
@@ -379,4 +379,4 @@ This project was built together. All of the code was developed collaboratively a
 | Contributor | Role |
 | --- | --- |
 | [@adityafahri1774](https://github.com/adityafahri1774) | Backend, Frontend, UI Design, Testing |
-| [@aurynlarissa58](https://github.com/aurynlarissa58) | Backend, Frontend, Testing |
+| [@aurynlarissa58](https://github.com/aurynlarissa85) | Backend, Frontend, Testing |
