@@ -30,6 +30,7 @@ eTally adalah aplikasi web untuk mencatat dan memantau kehadiran siswa di sekola
 - [Teknologi](#teknologi)
 - [Cara Menggunakan Project Ini](#cara-menggunakan-project-ini)
 - [Alur Penggunaan](#alur-penggunaan)
+- [Kontributor](#kontributor)
 
 ## Showcase Tampilan
 
@@ -203,6 +204,15 @@ Seeder membuat akun berikut. Semuanya memakai password `password`.
 4. Klik **Simpan Presensi**.
 5. Di **Rekap / Laporan**, siswa bertanda *Perlu perhatian* bisa langsung dihubungi walinya lewat tombol **Kirim WA**.
 
+## Kontributor
+
+Project ini dikerjakan bersama. Seluruh kode dikembangkan secara kolaboratif dan baru di-commit ke repository setelah project selesai.
+
+| Kontributor | Peran |
+| --- | --- |
+| [@adityafahri1774](https://github.com/adityafahri1774) | Backend, Frontend, UI Design, Testing |
+| [@aurynlarissa58](https://github.com/aurynlarissa58) | Backend, Frontend, Testing |
+
 ---
 
 # 🇬🇧 English
@@ -217,6 +227,7 @@ eTally is a web application for recording and monitoring student attendance at s
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
+- [Contributors](#contributors)
 
 ## Screenshots
 
@@ -360,3 +371,12 @@ The seeder creates these accounts. All use the password `password`.
 3. Set each student's status (or click **Mark all Present** and change the exceptions). Add notes or upload proof if needed.
 4. Click **Simpan Presensi**.
 5. In **Recap / Report**, students flagged *Needs attention* can be reached through their guardian with the **Kirim WA** button.
+
+## Contributors
+
+This project was built together. All of the code was developed collaboratively and committed to the repository once the project was finished.
+
+| Contributor | Role |
+| --- | --- |
+| [@adityafahri1774](https://github.com/adityafahri1774) | Backend, Frontend, UI Design, Testing |
+| [@aurynlarissa58](https://github.com/aurynlarissa58) | Backend, Frontend, Testing |
