@@ -1,0 +1,152 @@
+/* Halaman dalam (setelah login). Kertas menu & saku ada di menu.css */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+    --folder-back: #a8703c;
+    --ink: #111;
+    --paper: #fffefb;
+    --line: #d9cdb8;
+    --accent: #7a4a1f;
+    --serif: 'Marcellus', 'Times New Roman', Times, serif;
+}
+
+/* Selector diawali html body.etally agar menang atas reset Tailwind CDN */
+html body.etally {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: #f7e7d5 url('../images/desk1.jpeg') center / cover no-repeat fixed;
+    overflow-x: hidden;
+}
+
+/* ---------- Susunan halaman: map menempel di ujung kiri, tanpa jarak ---------- */
+.stage {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.folder {
+    position: sticky;
+    top: var(--folder-top);
+    flex: none;
+    width: var(--folder-w);
+    min-height: var(--folder-h);                   /* tingginya mengikuti kertas menu */
+    padding: 10px 16px 14px;
+    margin-left: calc(var(--folder-bleed) * -1);   /* tepi kiri map di luar layar, kertas mentok ke tepi */
+}
+
+/* Kertas menu mengisi map; map ikut memanjang jika butir menu lebih banyak */
+.menu-paper {
+    position: relative;
+    left: auto; right: auto; top: auto; bottom: auto;
+    min-height: calc(var(--folder-h) - 24px);
+    overflow: visible;
+}
+
+.folder-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #b57d46, var(--folder-back));
+    border-radius: 6px 14px 14px 14px;
+    box-shadow: 0 30px 50px rgba(0, 0, 0, .35);
+}
+.folder-back::before {                 /* tab map (jenjang di bagian atas) */
+    content: "";
+    position: absolute;
+    top: -18px; left: 0;
+    width: 38%; height: 22px;
+    background: #b57d46;
+    border-radius: 12px 14px 0 0;
+    clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Lembar konten ---------- */
+.sheet {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    min-width: 0;
+    margin: var(--folder-top) 24px 24px 24px;
+    min-height: calc(100vh - var(--folder-top) - 24px);
+}
+.sheet::before {                       /* lembar kedua yang mengintip di belakang */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #f3ecdc;
+    border-radius: 3px;
+    transform: translate(6px, 4px) rotate(-.6deg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+}
+.sheet-inner {
+    min-height: inherit;
+    padding: 26px 32px 32px;
+    background: var(--paper);
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+.sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--ink);
+    font-family: var(--serif);
+}
+.sheet-head h1 { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.1; }
+.sheet-date    { font-size: 14px; }
+
+/* ---------- Penyelarasan tema untuk isi halaman (kelas Tailwind yang sudah ada) ---------- */
+.sheet .shadow-sm { box-shadow: none; border: 1px solid var(--line); }
+.sheet .rounded-xl { border-radius: 4px; }
+.sheet .rounded-lg { border-radius: 3px; }
+.sheet .bg-slate-50 { background: #f7f1e3; }
+.sheet .bg-indigo-100 { background: #efe4cc; }
+.sheet .bg-indigo-600 { background: var(--ink); }
+.sheet .hover\:bg-indigo-700:hover { background: #333; }
+.sheet .text-indigo-600 { color: var(--accent); }
+.sheet .border,
+.sheet .border-t,
+.sheet .border-b { border-color: var(--line); }
+.sheet input,
+.sheet select,
+.sheet textarea { background: #fffdf6; border-color: #bfae8d; }
+.sheet input:focus,
+.sheet select:focus,
+.sheet textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 2px rgba(17, 17, 17, .12); }
+.sheet table th { font-family: var(--serif); font-weight: 400; }
+
+/* ---------- Setelah login: map sudah di tempatnya (diatur oleh animasi di halaman login),
+              hanya lembar konten yang meluncur masuk ---------- */
+.intro .sheet { animation: sheet-in .8s ease .15s both; }
+
+@keyframes sheet-in {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Layar kecil: map di atas, konten di bawah ---------- */
+@media (max-width: 900px) {
+    .stage { flex-direction: column; align-items: stretch; }
+    .folder {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        min-height: 0;
+        margin: 18px auto 0;
+    }
+    .sheet { margin: 18px 12px 12px; min-height: 0; }
+    .sheet::before { display: none; }
+    .sheet-inner { padding: 20px 16px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro .sheet { animation: none; }
+}

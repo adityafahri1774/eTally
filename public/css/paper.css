@@ -1,0 +1,135 @@
+/* Kertas login (kop, judul, isian, tombol, tanda tangan, kaki).
+   Dipakai oleh halaman login dan oleh animasi logout (salinan kertas di halaman dalam).
+   Semua selector diawali .paper supaya tidak bentrok dengan halaman lain. */
+
+.paper {
+    --doc-ink: #111;
+    --accent: #4f46e5;
+    --serif: 'Marcellus', "Times New Roman", Times, serif;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 26px 12px;
+    font-family: var(--serif);
+    line-height: normal;               /* jangan ikut line-height halaman (Tailwind memakai 1.5) */
+    color: var(--doc-ink);
+    background: #fffefb;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+/* Kop surat */
+.paper .doc-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--doc-ink);
+}
+.paper .doc-head .logo { width: 52px; height: 52px; flex: none; }
+.paper .doc-head .name { font-size: 32px; line-height: 1; letter-spacing: -.5px; }
+.paper .doc-head .tagline { margin-top: 4px; font-size: 13px; line-height: 1.1; }
+/* Judul halaman */
+.paper .doc-title { margin-top: 20px; text-align: center; line-height: 1.25; }
+.paper .doc-title h2 { margin: 0; font-size: 17px; font-weight: 400; }
+.paper .doc-title p { margin: 2px 0 0; font-size: 13.5px; }
+.paper .alert {
+    margin: 14px 0 0;
+    padding: 7px 10px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 12.5px;
+    color: #b91c1c;
+    background: #fee2e2;
+    border-radius: 6px;
+}
+.paper .fields { margin-top: 20px; }
+.paper .field { margin-bottom: 16px; }
+.paper .field label { display: block; font-size: 15px; }
+.paper .field input[type="email"],
+.paper .field input[type="password"] {
+    width: 100%;
+    padding: 8px 2px 6px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--doc-ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--doc-ink);
+    border-radius: 0;
+    outline: none;
+    transition: border-color .2s, background .2s;
+}
+.paper .field input:focus {
+    border-bottom-color: var(--accent);
+    background: rgba(79,70,229,.05);
+}
+.paper .remember {
+    display: flex; align-items: center; gap: 10px;
+    margin: 4px 0 12px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.paper .remember input {
+    width: 20px; height: 20px;
+    margin: 0;
+    accent-color: var(--doc-ink);
+    cursor: pointer;
+}
+.paper .btn {
+    width: 100%;
+    padding: 11px;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--doc-ink);
+    background: transparent;
+    border: 2px solid var(--doc-ink);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.paper .btn:hover,
+.paper .btn:focus-visible { background: var(--doc-ink); color: #fff; outline: none; }
+.paper .btn:disabled { opacity: .6; cursor: progress; }
+/* Blok tanda tangan (hiasan agar mirip surat) */
+.paper .signs {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    text-align: center;
+    font-size: 13px;
+    user-select: none;
+}
+.paper .sign { flex: 1; }
+.paper .sign .line { margin: 22px 8px 4px; border-top: 2px solid var(--doc-ink); }
+/* Kaki surat */
+.paper .doc-foot {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 4px;
+    border-top: 3px solid var(--doc-ink);
+    font-size: 12.5px;
+}
+
+@media (max-width: 380px) {
+    .paper { padding: 18px 18px 10px; }
+    .paper .doc-head .name { font-size: 28px; }
+}
+
+.sign .line {
+    position: relative;
+}
+
+.sign .signature {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;              /* makin minus, makin turun mengenai nama */
+    width: 90%;
+    height: 48px;
+    object-fit: contain;
+    transform: translateX(-50%) rotate(-4deg);
+    z-index: 2;                 /* di atas garis dan teks */
+    pointer-events: none;       /* tidak menghalangi klik */
+}

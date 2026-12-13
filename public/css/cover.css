@@ -1,0 +1,165 @@
+/* Map yang bisa dibuka: kertas berengsel (.leaf), sampul (.cover), dan keadaan animasinya.
+   Dipakai oleh halaman login dan halaman dalam (animasi logout). */
+
+:root {
+    --cv-front: #c98d4f;
+    --cv-front-dark: #b27a3f;
+    --cv-accent: #4f46e5;
+}
+
+.folder { perspective: 1600px; }
+
+/* ---------- Kertas login: lembar yang berengsel di kiri ---------- */
+.leaf {
+    position: absolute;
+    left: 16px; right: 16px;
+    top: 26px; bottom: 14px;        /* lebih rendah dari kertas menu sehingga tepi atasnya mengintip */
+    z-index: 2;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.4,.1,.2,1);
+}
+/* Daftar fungsi transform dibuat sama (translateX, rotate, rotateY) agar animasinya mulus */
+.folder.open .leaf    { transform: translateX(8px) rotate(1.2deg) rotateY(0deg); }
+.folder.leaving .leaf { transform: translateX(8px) rotate(1.2deg) rotateY(-120deg); }
+
+.leaf-back {                        /* bagian belakang lembar saat terbuka */
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(0,0,0,0) 30%), #f1ead8;
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+/* ---------- Sampul depan (membuka seperti buku) ---------- */
+.cover {
+    position: absolute;
+    top: 34px; left: 0; right: 0; bottom: 0;
+    z-index: 3;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.4,.1,.2,1), z-index 0s linear .21s;   /* menutup: naik ke atas saat sampul tegak lurus (~0,21 dtk) */
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.cover:hover, .cover:focus-visible { transform: rotateY(-7deg); }
+.cover:focus-visible .cover-front { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--cv-accent); }
+
+/* Sampul tetap terlihat: terbuka ke kiri, bagian dalamnya tampak */
+.folder.open .cover {                                  /* terbuka: turun ke bawah kertas login yang terbentang */
+    transform: rotateY(-120deg);
+    z-index: 1;
+    transition: transform .9s cubic-bezier(.4,.1,.2,1), z-index 0s linear .42s;   /* membuka: turun saat sampul tegak lurus (~0,42 dtk) */
+}
+@media (max-width: 520px) {
+    .folder.open .cover { transform: rotateY(-100deg); }
+}
+
+.cover-front, .cover-inside {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px 14px 14px 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.cover-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.05)),
+        var(--cv-front);
+    border-top: 2px solid rgba(255,255,255,.25);
+    box-shadow: 0 -4px 10px rgba(0,0,0,.12), inset 0 0 0 1px rgba(0,0,0,.06);
+}
+.cover-front::after {               /* tekstur serat kertas */
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    background: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 2px, transparent 2px 5px);
+    pointer-events: none;
+}
+.cover-inside {
+    transform: rotateY(180deg);
+    background: linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,0) 30%), var(--cv-front-dark);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.1);
+}
+
+/* Pita "FILE : Absensi Siswa" di tengah sampul */
+.cover-band {
+    position: absolute;
+    left: 11%; right: 11%;
+    top: 50%;
+    height: 19%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(100, 62, 22, .2);
+    color: #5b3a1c;
+    z-index: 1;
+}
+.cb-file { font-family: 'Marcellus', 'Times New Roman', serif; font-size: 25px; letter-spacing: 2px; text-transform: uppercase; }
+.cb-sep  { font-family: 'Marcellus', 'Times New Roman', serif; font-size: 25px; }
+.cb-name { font-family: 'Caveat', cursive; font-size: 29px; font-weight: 700; color: #2b1a0a; }
+
+/* Label role di sudut kanan bawah sampul (Admin di map admin, Guru di map guru), menjorok keluar tepi kanan.
+   Berupa lembaran dua sisi di bidang sampul: ikut berputar bersama sampul dan tetap terbaca dari kedua sisi. */
+.cover > .tags {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+.tag {
+    position: absolute;
+    right: -32px;
+    bottom: 62px;
+    transform-style: preserve-3d;
+    transform: rotate(8deg);
+    pointer-events: auto;
+    cursor: pointer;
+}
+.tag .tf, .tag .tb {
+    display: block;
+    white-space: nowrap;
+    padding: 11px 24px;
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #2b1a0a;
+    background: #fbf3e0;
+    border: 1px solid #e3d3ad;
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.25);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.tag .tf { transform: translateZ(1px); }
+/* sisi belakang polos, tetap di sisi luar sampul (z = +1): saat sampul terbuka, sisi depan (bertulisan) menghadap ke belakang;
+   bagian label di atas sampul tertutup sampul, hanya bagian yang menjorok keluar tepi yang tampak (polos) */
+.tag .tb { position: absolute; inset: 0; background: #efe4c8; border-color: #d9c9a0; transform: rotateY(180deg) translateZ(-1px); }
+
+/* Posisi awal diisi JavaScript (position: fixed + ukuran saat itu), lalu diubah ke posisi akhir. */
+.folder.pinned {
+    margin: 0;
+    transition:
+        transform .6s cubic-bezier(.3,.7,.3,1),
+        left   1s cubic-bezier(.65,0,.2,1),
+        top    1s cubic-bezier(.65,0,.2,1),
+        width  1s cubic-bezier(.65,0,.2,1),
+        height 1s cubic-bezier(.65,0,.2,1);
+}
+.folder.zoom { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+    .cover, .leaf, .folder.pinned { transition-duration: .01s; transition-delay: 0s; }
+}

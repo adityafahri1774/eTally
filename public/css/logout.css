@@ -1,0 +1,127 @@
+/* Popup konfirmasi logout (berbentuk surat) dan animasi keluar — kebalikan animasi login */
+
+/* ---------- Popup surat ---------- */
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(35, 22, 10, .5);
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+.letter-overlay[hidden] { display: none; }
+.letter-overlay.show { opacity: 1; }
+
+.letter {
+    position: relative;
+    width: min(420px, 100%);
+    padding: 22px 28px 14px;
+    font-family: var(--serif, 'Marcellus', 'Times New Roman', Times, serif);
+    color: #111;
+    background: #fffefb;
+    border-radius: 3px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .25);
+    transform: translateY(40px) rotate(-2.5deg) scale(.96);
+    opacity: 0;
+    transition: transform .45s cubic-bezier(.2, .9, .25, 1.15), opacity .25s ease;
+}
+.letter-overlay.show .letter { transform: rotate(-.8deg); opacity: 1; }
+
+.letter::after {                         /* sudut lipatan kertas */
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 28px; height: 28px;
+    background: linear-gradient(225deg, #cbbf9f 50%, transparent 50%);
+    box-shadow: -2px 2px 3px rgba(0, 0, 0, .12);
+    border-bottom-left-radius: 3px;
+}
+
+.letter-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #111;
+}
+.letter-head svg { width: 44px; height: 44px; flex: none; }
+.letter-name { font-size: 28px; line-height: 1; letter-spacing: -.5px; }
+.letter-tag  { margin-top: 3px; font-size: 12.5px; line-height: 1.1; }
+
+.letter-body { margin-top: 18px; }
+.letter-perihal { margin: 0 0 14px; font-size: 13.5px; }
+.letter-body h2 { margin: 0 0 12px; font-size: 22px; font-weight: 400; text-align: center; }
+.letter-text { margin: 0; font-size: 15.5px; line-height: 1.5; }
+
+.letter-actions {
+    display: flex;
+    gap: 12px;
+    margin: 22px 0 18px;
+}
+.letter-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 17px;
+    color: #111;
+    background: transparent;
+    border: 2px solid #111;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.letter-btn:hover, .letter-btn:focus-visible { background: #111; color: #fff; outline: none; }
+.letter-btn.danger { color: #fff; background: #b30000; border-color: #b30000; }
+.letter-btn.danger:hover, .letter-btn.danger:focus-visible { background: #7d0000; border-color: #7d0000; }
+
+.letter-foot {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 4px;
+    border-top: 3px solid #111;
+    font-size: 12.5px;
+}
+
+/* ---------- Animasi keluar ---------- */
+/* 1. lembar konten meluncur keluar ke kanan */
+.lo-out .sheet { animation: sheet-out .5s ease both; }
+@keyframes sheet-out {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 0; transform: translateX(40px); }
+}
+
+/* 2. sampul dan kertas login (dibuat oleh logout.js) sudah ada di sisi kiri engsel sejak awal, tanpa efek transparan */
+.folder > .lo, .folder > .lo .tag, .lo-behind .tag { pointer-events: none; }
+.folder > .cover.lo:hover { transform: none; }
+.folder.open > .cover.lo:hover { transform: rotateY(-120deg); }
+
+
+
+/* 3. map lawan (admin/guru) menyembul dari balik map depan, sama dengan halaman login */
+.lo-behind {
+    position: fixed;
+    z-index: 1;
+    transition: transform .5s cubic-bezier(.4,.1,.2,1);
+    pointer-events: none;
+}
+.lo-behind.out { transform: translate(46px, -30px); }
+.lo-behind .folder-back { box-shadow: 0 18px 30px rgba(0,0,0,.28); }
+
+/* samakan posisi kertas map belakang dengan halaman login */
+.lo-behind .menu-paper {
+    position: absolute;
+    left: 16px; right: 16px;
+    top: 10px; bottom: 14px;
+    min-height: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .letter, .letter-overlay { transition-duration: .01s; }
+    .lo-out .sheet { animation: none; }
+}
+
+/* Saat logout, kertas menu tidak boleh keluar dari map */
+.lo-out .folder .menu-paper { overflow: hidden; }

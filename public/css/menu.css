@@ -1,0 +1,81 @@
+/* Kertas menu — dipakai bersama oleh halaman login dan layout */
+
+:root {
+    --folder-w: 380px;                 /* lebar map (sama di halaman login dan halaman dalam) */
+    --folder-h: 580px;                 /* tinggi map: cukup untuk menu admin (8 baris), sama di login, dashboard dan logout */
+    --folder-top: 30px;                /* jarak map dari atas layar (agar tab map terlihat) */
+    --folder-bleed: 16px;              /* bagian map yang keluar layar di kiri, supaya kertas mentok ke tepi */
+    --mk-ink: #111;
+    --mk-paper: #fffefb;
+    --mk-front: #c98d4f;
+    --mk-serif: 'Marcellus', 'Times New Roman', Times, serif;
+    --mk-mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------- Kertas menu ---------- */
+.menu-paper {
+    position: absolute;
+    left: 16px; right: 16px;
+    top: 10px; bottom: 14px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 20px;
+    overflow-y: auto;
+    font-family: var(--mk-serif);
+    font-size: 16px;
+    line-height: normal;
+    color: var(--mk-ink);
+    background: var(--mk-paper);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+.menu-head { padding-bottom: 8px; border-bottom: 3px solid var(--mk-ink); }
+.menu-name { font-size: 32px; line-height: 1; letter-spacing: -.5px; }
+.menu-tag  { font-size: 14px; line-height: 1.1; }
+
+.menu-welcome { margin: 28px 0 22px; font-size: 20px; line-height: 1.3; }
+
+.menu { margin: 0; padding: 0; list-style: none; }
+.menu a,
+.menu button {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 10px;
+    font: inherit;
+    font-size: 18px;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+    color: var(--mk-ink);
+    background: none;
+    border: 0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.menu .num { flex: none; font-family: var(--mk-mono); font-size: 15px; opacity: .75; }
+.menu a:hover, .menu a:focus-visible,
+.menu a.active { background: var(--mk-ink); color: #fff; outline: none; }
+
+.menu .sub { margin: 2px 0 4px; }
+.menu .sub a {
+    padding: 3px 10px 3px 49px;
+    font-size: 14px;
+    text-transform: none;
+}
+.menu .sub a.on { text-decoration: underline; text-underline-offset: 3px; }
+
+.menu .logout button { color: #b30000; }
+.menu .logout button:hover,
+.menu .logout button:focus-visible { background: #b30000; color: #fff; outline: none; }
+.menu .logout .num { color: inherit; }
+
+/* latar yang sama untuk halaman login dan halaman dalam */
+html {
+    background: #f7e7d5 url('../images/desk1.jpeg') center / cover no-repeat fixed;
+}
+@view-transition { navigation: auto; }

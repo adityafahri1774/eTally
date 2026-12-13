@@ -1,0 +1,75 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+    --folder-back: #a8703c;
+    --folder-front: #c98d4f;
+    --folder-front-dark: #b27a3f;
+    --ink: #2b2118;
+    --doc-ink: #111;
+    --accent: #4f46e5;
+    --serif: 'Marcellus', "Times New Roman", Times, serif;
+}
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 32px 16px;
+    font-family: "Times New Roman", Times, serif;
+    color: var(--ink);
+    background: #f7e7d5 url('../images/desk1.jpeg') center / cover no-repeat fixed;
+    overflow-x: hidden;
+}
+
+/* ---------- Folder ---------- */
+.stack {
+    position: relative;
+    width: min(var(--folder-w), 92vw);   /* ukuran map sama dengan halaman dalam, jadi tidak memanjang saat login */
+    height: var(--folder-h);
+    margin-top: 18px;               /* ruang untuk tab */
+}
+/* Dua map bertumpuk di tempat yang sama: map admin dan map guru */
+.stack > .folder {
+    position: absolute;
+    inset: 0;
+    transition: transform .5s cubic-bezier(.4,.1,.2,1);
+}
+.stack > .folder.is-front { z-index: 2; }
+.stack > .folder.is-back  { z-index: 1; transform: translate(46px, -30px); }
+.stack > .folder.is-back .folder-back { box-shadow: 0 18px 30px rgba(0,0,0,.28); }
+/* Ganti map: map yang diklik ke kanan, map depan ke kiri (sejajar sebentar), lalu menumpuk lagi */
+.stack > .folder.apart-left  { transform: translate(calc(-50% - 14px), 0); }
+.stack > .folder.apart-right { transform: translate(calc(50% + 14px), 0); }
+/* Saat login berhasil, map yang di belakang menyelinap ke balik map depan lalu hilang */
+.stack > .folder.tuck { transform: none; visibility: hidden; transition: transform .4s cubic-bezier(.4,.1,.2,1), visibility 0s linear .4s; }
+
+.folder-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #b57d46, var(--folder-back));
+    border-radius: 6px 14px 14px 14px;
+    box-shadow: 0 30px 50px rgba(0,0,0,.35);
+}
+.folder-back::before {              /* tab map */
+    content: "";
+    position: absolute;
+    top: -18px; left: 0;
+    width: 38%; height: 22px;
+    background: #b57d46;
+    border-radius: 12px 14px 0 0;
+    clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Kertas menu (di belakang kertas login) ---------- */
+/* gaya dasarnya ada di menu.css; di sini hanya perilaku khusus halaman login */
+.folder .menu-paper { overflow: hidden; }   /* menang atas overflow-y:auto di menu.css (urutan CSS) */
+
+/* ---------- Setelah login berhasil: zoom, lalu map menempel di ujung kiri ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .cover, .leaf, .folder.pinned { transition-duration: .01s; transition-delay: 0s; }
+}
