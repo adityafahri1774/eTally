@@ -96,7 +96,7 @@ eTally adalah aplikasi web untuk mencatat dan memantau kehadiran siswa di sekola
 | PDF | [barryvdh/laravel-dompdf](https://github.com/barryvdh/laravel-dompdf) |
 | Notifikasi | Tautan WhatsApp (`wa.me`) |
 
-## Cara Menggunakan Project Ini
+## Cara Menggunakan Project
 
 ### Prasyarat
 
