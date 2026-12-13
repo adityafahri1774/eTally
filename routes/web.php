@@ -15,7 +15,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 });
 
-Route::get('/', fn () => redirect()->route('dashboard'));
+Route::get('/', fn () => auth()->check()
+    ? redirect()->route('dashboard')
+    : view('landing'))->name('landing');
 
 Route::middleware('auth')->group(function () {
     Route::get('/home', fn () => redirect()->route('dashboard')); // jaga-jaga Laravel 10
