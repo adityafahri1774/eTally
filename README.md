@@ -28,7 +28,7 @@ eTally adalah aplikasi web untuk mencatat dan memantau kehadiran siswa di sekola
 - [Fitur Utama](#fitur-utama)
 - [Hak Akses](#hak-akses)
 - [Teknologi](#teknologi)
-- [Cara Menggunakan Project Ini](#cara-menggunakan-project-ini)
+- [Cara Menggunakan Project](#cara-menggunakan-project)
 - [Alur Penggunaan](#alur-penggunaan)
 - [Kontributor](#kontributor)
 
